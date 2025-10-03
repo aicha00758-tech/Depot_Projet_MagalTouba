@@ -1,0 +1,182 @@
+/* src/styles/custom.css */
+/**
+* Styles personnalisés pour Magal Touba
+*
+* Ces styles complètent Bootstrap pour créer
+* une identité visuelle unique à notre application
+*/
+/* =====================================
+ ANIMATIONS PERSONNALISÉES
+ ===================================== */
+
+ /* Animation de fondu fluide */
+.fade-in {
+ animation: fadeIn 0.5s ease-in;
+}
+@keyframes fadeIn {
+ from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Animation de glissement depuis le bas */
+.slide-up {
+ animation: slideUp 0.6s ease-out;
+}
+@keyframes slideUp {
+ from {
+ opacity: 0;
+ transform: translateY(30px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+/* Animation de zoom doux */
+.zoom-in {
+ animation: zoomIn 0.4s ease-out;
+}
+@keyframes zoomIn {
+ from {
+ opacity: 0;
+ transform: scale(0.95);
+ }
+ to {
+ opacity: 1;
+ transform: scale(1);
+ }
+}
+
+/* Animation de pulsation pour les boutons */
+.pulse-btn:hover {
+ animation: pulse 0.6s infinite;
+}
+@keyframes pulse {
+ 0% { transform: scale(1); }
+ 50% { transform: scale(1.05); }
+ 100% { transform: scale(1); }
+}
+
+/* =====================================
+ COULEURS ET THÈME MAGAL TOUBA
+ ===================================== */
+:root {
+ --magal-primary: #28a745; /* Vert islamique */
+ --magal-secondary: #6c757d; /* Gris */
+ --magal-success: #20c997; /* Vert clair */
+ --magal-warning: #ffc107; /* Doré */
+ --magal-danger: #dc3545; /* Rouge */
+ --magal-dark: #343a40; /* Noir */
+ --magal-light: #f8f9fa; /* Blanc cassé */
+}
+
+/* =====================================
+ COMPOSANTS PERSONNALISÉS
+ ===================================== */
+/* Cards avec ombre douce et animation */
+.magal-card {
+ border: none;
+ border-radius: 15px;
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+ transition: all 0.3s ease;
+}
+
+.magal-card:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Boutons avec style Magal */
+.btn-magal-primary {
+ background: linear-gradient(45deg, #28a745, #20c997);
+ border: none;
+ border-radius: 25px;
+ padding: 10px 30px;
+ font-weight: 600;
+ transition: all 0.3s ease;
+ box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-magal-primary:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+/* Input avec style moderne */
+.magal-input {
+ border: 2px solid #e9ecef;
+ border-radius: 10px;
+ padding: 12px 15px;
+ transition: all 0.3s ease;
+}
+
+.magal-input:focus {
+ border-color: var(--magal-primary);
+ box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+/* Navbar avec dégradé */
+.magal-navbar {
+ background: linear-gradient(135deg, #28a745, #20c997);
+ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading spinner personnalisé */
+.magal-spinner {
+ width: 2rem;
+ height: 2rem;
+ border: 3px solid rgba(40, 167, 69, 0.3);
+ border-top: 3px solid var(--magal-primary);
+ border-radius: 50%;
+ animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+ 0% { transform: rotate(0deg); }
+ 100% { transform: rotate(360deg); }
+}
+/* Alert avec animations */
+.magal-alert {
+ border: none;
+ border-radius: 10px;
+ animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+ from {
+ opacity: 0;
+ transform: translateY(-20px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+/* Footer avec dégradé */
+.magal-footer {
+ background: linear-gradient(135deg, #343a40, #495057);
+}
+
+ /*=====================================
+ RESPONSIVE ET MOBILE
+ ===================================== */
+ /* Petits écrans */
+@media (max-width: 768px) {
+ .magal-card {
+ margin: 0 15px;
+ }
+
+ .btn-magal-primary {
+ width: 100%;
+ margin-bottom: 10px;
+ }
+}
+
+/* =====================================
+ UTILITAIRES
+ ===================================== */
+.text-magal-primary { color: var(--magal-primary) !important; }
+.bg-magal-primary { background-color: var(--magal-primary) !important; }
+.border-magal-primary { border-color: var(--magal-primary) !important; }
+.cursor-pointer { cursor: pointer; }
+.transition-all { transition: all 0.3s ease; }
