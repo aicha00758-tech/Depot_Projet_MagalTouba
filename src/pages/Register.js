@@ -131,16 +131,20 @@ const Register = () => {
     if (!formData.password_confirmation) {
       newErrors.password_confirmation = 'Veuillez confirmer le mot de passe';
     } else if (formData.password !== formData.password_confirmation) {
-      newErrors.password_confirmation = 'Les mots de passe ne correspondent pas';
-    }
+   
+      newErrors.password_confirmation = 'Les mots de passe ne correspondent '}
+ 
+      // Nettoyage du numéro (enlève tous les caractères sauf chiffres)
+const cleanedPhone = formData.telephone.replace(/\D/g, '');
 
-    // Téléphone (optionnel mais si renseigné, doit être valide)
-    if (
-      formData.telephone &&
-      !/^(\+221|00221|221)?[7-9][0-9]{7}$/.test(formData.telephone)
-    ) {
-      newErrors.telephone = 'Format de téléphone sénégalais invalide';
-    }
+if (
+  formData.telephone && // si le champ est rempli
+  !/^(?:\+221|00221|221)?7[05678][0-9]{7}$/.test(formData.telephone)
+) {
+  newErrors.telephone = 'Numéro de téléphone sénégalais invalide';
+}
+
+
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -345,28 +349,7 @@ const Register = () => {
                   </div>
 
                   {/* Téléphone */}
-                  <div className="mb-3">
-                    <label htmlFor="telephone" className="form-label fw-semibold">
-                      <FaPhone className="me-2 text-magal-primary" />
-                      Téléphone (optionnel)
-                    </label>
-                    <input
-                      type="tel"
-                      id="telephone"
-                      name="telephone"
-                      className={`form-control magal-input ${errors.telephone ? 'is-invalid' : ''}`}
-                      placeholder="77 123 45 67"
-                      value={formData.telephone}
-                      onChange={handleInputChange}
-                      disabled={loading}
-                    />
-                    {errors.telephone && (
-                      <div className="invalid-feedback">
-                        <FaTimes className="me-1" />
-                        {errors.telephone}
-                      </div>
-                    )}
-                  </div>
+                  
 
                   {/* Mot de passe */}
                   <div className="mb-3">

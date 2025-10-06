@@ -1,5 +1,3 @@
-// src/services/authService.js
-
 const TOKEN_KEY = "auth_token";
 
 // Simuler un backend
@@ -29,7 +27,19 @@ const authService = {
   isAuthenticated() {
     return !!localStorage.getItem(TOKEN_KEY);
   },
+
+  register(formData) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (formData.email && formData.password) {
+          localStorage.setItem(TOKEN_KEY, "fake-jwt-token");
+          resolve();
+        } else {
+          reject(new Error("Données d'inscription invalides"));
+        }
+      }, 1000);
+    });
+  },
 };
 
 export default authService;
-
